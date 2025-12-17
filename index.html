@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - SelloraHubOfficial</title>
+    
+    <!-- CSS Styles -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Password Change Section Styles -->
+    <style>
+        .password-change-section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            padding: 30px;
+            margin: 30px 0;
+            display: none; /* Initially hidden */
+        }
+        
+        .password-change-title {
+            color: var(--text);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .password-change-title i {
+            color: var(--accent);
+        }
+        
+        .password-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .password-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .password-group label {
+            margin-bottom: 8px;
+            color: var(--text);
+            font-weight: 500;
+        }
+        
+        .password-input-field {
+            padding: 12px;
+            background: var(--primary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+            width: 100%;
+        }
+        
+        .password-input-field:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        
+        .password-change-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: fit-content;
+        }
+        
+        .password-change-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        
+        .password-message {
+            margin-top: 15px;
+            padding: 12px 15px;
+            border-radius: var(--radius);
+            display: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        .password-success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: var(--success);
+        }
+        
+        .password-error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: var(--danger);
+        }
+        
+        /* Login page styles */
+        .login-container {
+            background: var(--card-bg);
+            padding: 60px 50px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--success));
+        }
+        
+        .logo {
+            width: 100px;
+            height: 100px;
+            border-radius: var(--radius);
+            margin-bottom: 25px;
+            border: 3px solid var(--accent);
+            padding: 5px;
+        }
+        
+        .login-title {
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 30px;
+            color: var(--text);
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--text) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .login-input {
+            width: 100%;
+            padding: 16px 20px;
+            background: var(--primary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--text);
+            font-size: 1rem;
+            margin-bottom: 30px;
+        }
+        
+        .login-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        
+        .btn-login {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+        
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        
+        .logout-btn {
+            background: var(--danger);
+        }
+        
+        .logout-btn:hover {
+            background: #DC2626;
+        }
+        
+        @media (max-width: 768px) {
+            .password-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .login-container {
+                padding: 40px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <img src="https://i.ibb.co/ZzZXDD20/IMG-20251217-WA0000.jpg" alt="SelloraHubOfficial Logo" class="logo">
+        <h1 class="login-title">Admin Panel</h1>
+        <div>
+            <input type="password" id="adminPasswordInput" class="login-input" placeholder="Enter Admin Password">
+        </div>
+        <button class="btn-login" onclick="loginAdmin()">
+            <i class="fas fa-sign-in-alt"></i> Login
+        </button>
+        <p class="error-message" id="loginError"></p>
+        <p style="color: var(--text-secondary); margin-top: 20px; font-size: 0.9rem;">
+            Default password: <strong>admin123</strong>
+        </p>
+    </div>
+    
+    <!-- Admin Dashboard (Hidden by Default) -->
+    <div class="admin-dashboard" id="adminDashboard" style="display: none; width: 100%; max-width: 1200px; padding: 20px;">
+        <div class="container">
+            <div class="admin-header">
+                <h1 class="admin-title">Channel Management</h1>
+                <p class="admin-subtitle">SelloraHubOfficial Admin Panel</p>
+            </div>
+
+            <!-- Password Change Section -->
+            <div class="password-change-section" id="passwordChangeSection">
+                <h3 class="password-change-title">
+                    <i class="fas fa-key"></i> Change Admin Password
+                </h3>
+                <div class="password-form">
+                    <div class="password-group">
+                        <label for="oldPassword">Old Password</label>
+                        <input type="password" id="oldPassword" class="password-input-field" placeholder="Enter current password">
+                    </div>
+                    <div class="password-group">
+                        <label for="newPassword">New Password</label>
+                        <input type="password" id="newPassword" class="password-input-field" placeholder="Enter new password">
+                    </div>
+                </div>
+                <button class="password-change-btn" onclick="changeAdminPasswordUI()">
+                    <i class="fas fa-sync-alt"></i> Change Password
+                </button>
+                <div class="password-message" id="passwordMessage"></div>
+            </div>
+
+            <div class="admin-actions">
+                <button class="btn-login" id="addChannelBtn">
+                    <i class="fas fa-plus"></i> Add New Channel
+                </button>
+                <button class="btn-login logout-btn" onclick="logoutAdmin()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+
+            <div class="channels-table-container">
+                <table class="channels-table">
+                    <thead>
+                        <tr>
+                            <th>Channel</th>
+                            <th>Subscribers</th>
+                            <th>Price</th>
+                            <th>Monetized</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="channelsTableBody">
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 40px; color: var(--text-secondary);">
+                                <i class="fas fa-spinner fa-spin"></i> Loading channels...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Add/Edit Form -->
+            <div class="form-container" id="channelForm" style="display: none;">
+                <h3 class="form-title" id="formTitle">Add New Channel</h3>
+                <form id="channelFormElement">
+                    <input type="hidden" id="channelId">
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="channelName">Channel Name *</label>
+                            <input type="text" id="channelName" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subscribers">Subscribers *</label>
+                            <input type="number" id="subscribers" class="form-control" required min="0">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="price">Price (₹) *</label>
+                            <input type="number" id="price" class="form-control" required min="0" step="0.01">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="monetized">Monetization Status *</label>
+                            <select id="monetized" class="form-control" required>
+                                <option value="">Select</option>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="channelPhotoURL">Channel Photo URL</label>
+                            <input type="url" id="channelPhotoURL" class="form-control">
+                            <small style="color: var(--text-secondary);">Leave empty for default image</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="youtubeChannelLink">YouTube Channel Link</label>
+                            <input type="url" id="youtubeChannelLink" class="form-control">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="demoVideoLink">Demo Video Link (YouTube)</label>
+                            <input type="url" id="demoVideoLink" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-login">
+                            <i class="fas fa-save"></i> Save Channel
+                        </button>
+                        <button type="button" class="btn-login btn-cancel" id="cancelBtn">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-body">
+                <h3 id="confirmTitle">Confirm Delete</h3>
+                <p id="confirmMessage">Are you sure you want to delete this channel? This action cannot be undone.</p>
+                <div style="display: flex; gap: 15px; margin-top: 30px;">
+                    <button class="btn-login" id="confirmBtn" style="background: var(--danger);">Delete</button>
+                    <button class="btn-login btn-cancel" id="cancelConfirmBtn">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ✅ firebase.js at the END of body -->
+    <script type="module" src="firebase.js"></script>
+    
+    <!-- Admin Panel JavaScript -->
+    <script>
+        // Initialize variables
+        let currentEditingId = null;
+        let channelToDelete = null;
+        
+        // DOM ready function
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('✅ Admin Panel loaded');
+            
+            // Set up enter key handlers
+            setupEnterKeyHandlers();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Auto-focus on password input
+            setTimeout(() => {
+                const adminPasswordInput = document.getElementById('adminPasswordInput');
+                if (adminPasswordInput) {
+                    adminPasswordInput.focus();
+                }
+            }, 100);
+            
+            // Check if previously logged in
+            checkPreviousLogin();
+        });
+        
+        // Set up enter key handlers
+        function setupEnterKeyHandlers() {
+            const adminPasswordInput = document.getElementById('adminPasswordInput');
+            const newPasswordInput = document.getElementById('newPassword');
+            
+            if (adminPasswordInput) {
+                adminPasswordInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        loginAdmin();
+                    }
+                });
+            }
+            
+            if (newPasswordInput) {
+                newPasswordInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        changeAdminPasswordUI();
+                    }
+                });
+            }
+        }
+        
+        // Check if user was previously logged in
+        function checkPreviousLogin() {
+            const wasLoggedIn = localStorage.getItem('adminLoggedIn') === 'true';
+            if (wasLoggedIn) {
+                console.log('✅ Previous login detected');
+                // The actual login will be handled by firebase.js auth state
+            }
+        }
+        
+        // Set up event listeners
+        function setupEventListeners() {
+            const addChannelBtn = document.getElementById('addChannelBtn');
+            const channelFormElement = document.getElementById('channelFormElement');
+            const cancelBtn = document.getElementById('cancelBtn');
+            const confirmBtn = document.getElementById('confirmBtn');
+            const cancelConfirmBtn = document.getElementById('cancelConfirmBtn');
+            
+            if (addChannelBtn) {
+                addChannelBtn.addEventListener('click', showAddForm);
+            }
+            
+            if (channelFormElement) {
+                channelFormElement.addEventListener('submit', handleFormSubmit);
+            }
+            
+            if (cancelBtn) {
+                cancelBtn.addEventListener('click', hideForm);
+            }
+            
+            if (confirmBtn) {
+                confirmBtn.addEventListener('click', confirmDelete);
+            }
+            
+            if (cancelConfirmBtn) {
+                cancelConfirmBtn.addEventListener('click', hideConfirmModal);
+            }
+            
+            // Close modal on outside click
+            window.addEventListener('click', function(e) {
+                const confirmModal = document.getElementById('confirmModal');
+                if (e.target === confirmModal) {
+                    hideConfirmModal();
+                }
+            });
+        }
+        
+        // Show add channel form
+        function showAddForm() {
+            currentEditingId = null;
+            const formTitle = document.getElementById('formTitle');
+            const channelForm = document.getElementById('channelForm');
+            
+            if (formTitle) formTitle.textContent = 'Add New Channel';
+            if (channelForm) {
+                channelForm.style.display = 'block';
+                channelForm.scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            // Reset form
+            const channelFormElement = document.getElementById('channelFormElement');
+            if (channelFormElement) channelFormElement.reset();
+        }
+        
+        // Show edit channel form
+        function showEditForm(channel) {
+            currentEditingId = channel.id;
+            const formTitle = document.getElementById('formTitle');
+            const channelForm = document.getElementById('channelForm');
+            
+            if (formTitle) formTitle.textContent = 'Edit Channel';
+            
+            // Populate form fields
+            document.getElementById('channelId').value = channel.id;
+            document.getElementById('channelName').value = channel.channelName || '';
+            document.getElementById('subscribers').value = channel.subscribers || 0;
+            document.getElementById('price').value = channel.price || 0;
+            document.getElementById('monetized').value = channel.monetized || 'No';
+            document.getElementById('channelPhotoURL').value = channel.channelPhotoURL || '';
+            document.getElementById('youtubeChannelLink').value = channel.youtubeChannelLink || '';
+            document.getElementById('demoVideoLink').value = channel.demoVideoLink || '';
+            
+            if (channelForm) {
+                channelForm.style.display = 'block';
+                channelForm.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        
+        // Hide form
+        function hideForm() {
+            const channelForm = document.getElementById('channelForm');
+            if (channelForm) {
+                channelForm.style.display = 'none';
+            }
+            currentEditingId = null;
+            
+            const channelFormElement = document.getElementById('channelFormElement');
+            if (channelFormElement) {
+                channelFormElement.reset();
+            }
+        }
+        
+        // Handle form submission
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            const channelData = {
+                channelName: document.getElementById('channelName').value.trim(),
+                subscribers: document.getElementById('subscribers').value,
+                price: document.getElementById('price').value,
+                monetized: document.getElementById('monetized').value,
+                channelPhotoURL: document.getElementById('channelPhotoURL').value.trim(),
+                youtubeChannelLink: document.getElementById('youtubeChannelLink').value.trim(),
+                demoVideoLink: document.getElementById('demoVideoLink').value.trim()
+            };
+            
+            // Validate required fields
+            if (!channelData.channelName || !channelData.subscribers || !channelData.price || !channelData.monetized) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // Show loading
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+            submitBtn.disabled = true;
+            
+            try {
+                if (window.firebaseApp) {
+                    if (currentEditingId) {
+                        // Update existing channel
+                        const result = await window.firebaseApp.updateChannel(currentEditingId, channelData);
+                        if (result && result.success) {
+                            alert('✅ Channel updated successfully!');
+                            hideForm();
+                        } else {
+                            throw new Error(result?.error || 'Failed to update channel');
+                        }
+                    } else {
+                        // Add new channel
+                        const result = await window.firebaseApp.addChannel(channelData);
+                        if (result && result.success) {
+                            alert('✅ Channel added successfully!');
+                            hideForm();
+                        } else {
+                            throw new Error(result?.error || 'Failed to add channel');
+                        }
+                    }
+                } else {
+                    throw new Error('Firebase connection not available');
+                }
+            } catch (error) {
+                console.error('Error saving channel:', error);
+                alert('❌ Error: ' + error.message);
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+        
+        // Show delete confirmation
+        function showDeleteConfirmation(channelId, channelName) {
+            channelToDelete = channelId;
+            const confirmTitle = document.getElementById('confirmTitle');
+            const confirmMessage = document.getElementById('confirmMessage');
+            const confirmModal = document.getElementById('confirmModal');
+            
+            if (confirmTitle) confirmTitle.textContent = 'Delete Channel';
+            if (confirmMessage) {
+                confirmMessage.textContent = `Are you sure you want to delete "${channelName}"? This action cannot be undone.`;
+            }
+            if (confirmModal) confirmModal.style.display = 'block';
+        }
+        
+        // Hide confirmation modal
+        function hideConfirmModal() {
+            const confirmModal = document.getElementById('confirmModal');
+            if (confirmModal) {
+                confirmModal.style.display = 'none';
+            }
+            channelToDelete = null;
+        }
+        
+        // Confirm delete
+        async function confirmDelete() {
+            if (!channelToDelete) return;
+            
+            const confirmBtn = document.getElementById('confirmBtn');
+            if (confirmBtn) {
+                confirmBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Deleting...';
+                confirmBtn.disabled = true;
+            }
+            
+            try {
+                if (window.firebaseApp) {
+                    const result = await window.firebaseApp.deleteChannel(channelToDelete);
+                    if (result && result.success) {
+                        alert('✅ Channel deleted successfully!');
+                        hideConfirmModal();
+                    } else {
+                        throw new Error(result?.error || 'Failed to delete channel');
+                    }
+                } else {
+                    throw new Error('Firebase connection not available');
+                }
+            } catch (error) {
+                console.error('Error deleting channel:', error);
+                alert('❌ Error: ' + error.message);
+            } finally {
+                if (confirmBtn) {
+                    confirmBtn.innerHTML = 'Delete';
+                    confirmBtn.disabled = false;
+                }
+            }
+        }
+        
+        // Update channels table
+        function updateChannelsTable(channelsList) {
+            const channelsTableBody = document.getElementById('channelsTableBody');
+            if (!channelsTableBody) return;
+            
+            if (!channelsList || !channelsList.length) {
+                channelsTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 40px; color: var(--text-secondary);">
+                            <i class="fas fa-video-slash"></i>
+                            <p>No channels found. Add your first channel!</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            let tableHTML = '';
+            
+            channelsList.forEach(channel => {
+                // Format date
+                let date = 'N/A';
+                if (channel.createdAt) {
+                    if (channel.createdAt.toDate) {
+                        date = channel.createdAt.toDate().toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: 'short',
+                            day: 'numeric'
+                        });
+                    } else if (channel.createdAt.seconds) {
+                        date = new Date(channel.createdAt.seconds * 1000).toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: 'short',
+                            day: 'numeric'
+                        });
+                    }
+                }
+                
+                // Format price
+                const price = parseFloat(channel.price || 0).toLocaleString('en-IN', {
+                    style: 'currency',
+                    currency: 'INR',
+                    maximumFractionDigits: 0
+                });
+                
+                // Escape quotes in channel name for onclick
+                const safeChannelName = channel.channelName ? channel.channelName.replace(/'/g, "\\'").replace(/"/g, '&quot;') : '';
+                
+                tableHTML += `
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <img src="${channel.channelPhotoURL || 'https://via.placeholder.com/60x40?text=Channel'}" 
+                                     alt="${channel.channelName || 'Channel'}" 
+                                     class="channel-image-small">
+                                <div>
+                                    <strong>${channel.channelName || 'Unnamed Channel'}</strong><br>
+                                    <small style="color: var(--text-secondary);">
+                                        ${channel.youtubeChannelLink ? 
+                                            `<a href="${channel.youtubeChannelLink}" target="_blank" style="color: var(--accent);">YouTube Link</a>` : 
+                                            'No link'}
+                                    </small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>${parseInt(channel.subscribers || 0).toLocaleString()}</td>
+                        <td>${price}</td>
+                        <td>
+                            <span style="color: ${channel.monetized === 'Yes' ? 'var(--success)' : 'var(--text-secondary)'};">
+                                ${channel.monetized === 'Yes' ? '✓ Monetized' : 'Not Monetized'}
+                            </span>
+                        </td>
+                        <td>${date}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-edit" onclick="adminApp.showEditForm('${channel.id}')">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <button class="btn-delete" onclick="adminApp.showDeleteConfirmation('${channel.id}', '${safeChannelName}')">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            channelsTableBody.innerHTML = tableHTML;
+        }
+        
+        // Logout function
+        window.logoutAdmin = function() {
+            console.log('Logging out...');
+            
+            // Show login page, hide dashboard
+            const loginPage = document.getElementById('loginPage');
+            const adminDashboard = document.getElementById('adminDashboard');
+            const passwordSection = document.getElementById('passwordChangeSection');
+            
+            if (loginPage) loginPage.style.display = 'block';
+            if (adminDashboard) adminDashboard.style.display = 'none';
+            if (passwordSection) passwordSection.style.display = 'none';
+            
+            // Clear stored login state
+            localStorage.removeItem('adminLoggedIn');
+            
+            // Clear inputs
+            const adminPasswordInput = document.getElementById('adminPasswordInput');
+            const oldPasswordInput = document.getElementById('oldPassword');
+            const newPasswordInput = document.getElementById('newPassword');
+            
+            if (adminPasswordInput) adminPasswordInput.value = '';
+            if (oldPasswordInput) oldPasswordInput.value = '';
+            if (newPasswordInput) newPasswordInput.value = '';
+            
+            // Clear error messages
+            const loginError = document.getElementById('loginError');
+            const passwordMessage = document.getElementById('passwordMessage');
+            
+            if (loginError) loginError.textContent = '';
+            if (passwordMessage) {
+                passwordMessage.textContent = '';
+                passwordMessage.style.display = 'none';
+            }
+            
+            // Hide any open forms
+            hideForm();
+            hideConfirmModal();
+            
+            // Focus on password input
+            setTimeout(() => {
+                if (adminPasswordInput) {
+                    adminPasswordInput.focus();
+                }
+            }, 100);
+            
+            console.log('✅ Admin logged out');
+        };
+        
+        // Export functions to global scope
+        window.adminApp = {
+            channels: [],
+            setChannels: function(channelsList) {
+                this.channels = channelsList || [];
+                updateChannelsTable(this.channels);
+            },
+            showEditForm: function(channelId) {
+                const channel = this.channels.find(ch => ch.id === channelId);
+                if (channel) {
+                    showEditForm(channel);
+                }
+            },
+            showDeleteConfirmation: showDeleteConfirmation
+        };
+    </script>
+</body>
+</html>
